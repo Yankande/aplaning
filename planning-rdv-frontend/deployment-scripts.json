@@ -1,0 +1,11 @@
+{
+  "name": "deploy-planning-eu",
+  "scripts": {
+    "build:staging": "vite build --mode staging",
+    "build:production": "vite build --mode production", 
+    "deploy:staging": "npm run build:staging && vercel --prod --env VITE_API_URL=https://api-staging.planning.eu",
+    "deploy:production": "npm run build:production && vercel --prod --env VITE_API_URL=https://api.planning.eu",
+    "setup:domain": "vercel domains add planning.eu && vercel domains add operator.planning.eu",
+    "preview:production": "npm run build:production && vite preview"
+  }
+}

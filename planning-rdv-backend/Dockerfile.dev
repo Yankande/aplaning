@@ -1,0 +1,41 @@
+# Dockerfile pour le développement
+FROM node:18-alpine
+
+# Installer dumb-init pour la gestion des signaux
+RUN apk add --no-cache dumb-init
+
+# Créer un utilisateur non-root
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S nodejs -u 1001
+
+# Définir le répertoire de travail
+WORKDIR /app
+
+# Changer la propriété du répertoire à l'utilisateur nodejs
+RUN chown nodejs:nodejs /app
+
+# Passer à l'utilisateur nodejs
+USER nodejs
+
+# Copier les fichiers de dépendances
+COPY --chown=nodejs:nodejs package*.json ./
+COPY --chown=nodejs:nodejs tsconfig.json ./
+
+# Installer toutes les dépendances (dev et prod)
+RUN npm ci
+
+# Copier le code source
+COPY --chown=nodejs:nodejs src/ ./src/
+
+# Exposer le port de l'application
+EXPOSE 5000
+
+# Définir les variables d'environnement pour le développement
+ENV NODE_ENV=development
+ENV PORT=5000
+
+# Utiliser dumb-init pour gérer les signaux
+ENTRYPOINT ["dumb-init", "--"]
+
+# Commande de démarrage en mode développement avec hot reload
+CMD ["npm", "run", "dev"]

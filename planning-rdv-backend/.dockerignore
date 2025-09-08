@@ -1,0 +1,54 @@
+# Dépendances
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Fichiers de build
+dist
+build
+
+# Fichiers de développement
+*.log
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Fichiers de configuration IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Fichiers de test
+coverage
+*.lcov
+
+# Fichiers temporaires
+tmp
+temp
+
+# Documentation
+README.md
+docs
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Fichiers de configuration CI/CD
+.github
+.gitlab-ci.yml
+
+# Fichiers de développement TypeScript
+src/**/*.js
+src/**/*.js.map

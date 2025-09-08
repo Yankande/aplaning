@@ -1,0 +1,151 @@
+openapi: 3.0.0
+info:
+  title: API Planning RDV
+  version: 1.0.0
+  description: Documentation de l'API backend pour la gestion des rendez-vous, créneaux, opérateurs, clients, etc.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/types-rdv:
+    get:
+      summary: Récupérer tous les types de RDV actifs
+      tags: [TypesRdv]
+      responses:
+        '200':
+          description: Liste des types de RDV
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TypeRendezVous'
+  /api/types-rdv/{id}/creneaux-disponibles:
+    get:
+      summary: Récupérer les créneaux disponibles pour un type de RDV
+      tags: [Creneaux]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: ID du type de RDV
+        - in: query
+          name: date
+          schema:
+            type: string
+            format: date
+          description: Date recherchée (YYYY-MM-DD)
+      responses:
+        '200':
+          description: Créneaux disponibles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CreneauReserve'
+  /api/creneaux:
+    post:
+      summary: Créer un ou plusieurs créneaux
+      tags: [Creneaux]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                creneaux:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/CreneauReserve'
+      responses:
+        '200':
+          description: Créneaux créés
+  /api/creneaux/{id}:
+    put:
+      summary: Mettre à jour un créneau
+      tags: [Creneaux]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreneauReserve'
+      responses:
+        '200':
+          description: Créneau mis à jour
+    delete:
+      summary: Supprimer un créneau
+      tags: [Creneaux]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Créneau supprimé
+components:
+  schemas:
+    TypeRendezVous:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: "68a9103725ac131c8abefa78"
+        nom:
+          type: string
+          example: "Consultation"
+        description:
+          type: string
+          example: "Consultation médicale"
+        duree:
+          type: integer
+          example: 30
+        couleur:
+          type: string
+          example: "#3B82F6"
+        actif:
+          type: boolean
+          example: true
+    CreneauReserve:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: "68a9827d3d63da0ee55fdc3e"
+        typeRendezVous:
+          type: string
+          example: "68a9103725ac131c8abefa78"
+        operateur:
+          type: string
+          example: "6890a1316d9ea59d3753e0fe"
+        dateHeure:
+          type: string
+          format: date-time
+          example: "2025-08-25T08:01:00.000Z"
+        duree:
+          type: integer
+          example: 16
+        statut:
+          type: string
+          enum: [DISPONIBLE, RESERVE, CONFIRME, ANNULE, TERMINE]
+          example: "DISPONIBLE"
+        nombreMaxRdv:
+          type: integer
+          example: 3
+        codeConfirmation:
+          type: string
+          example: "GD751NDY"
+        notes:
+          type: string
+          example: "Créneau spécial"

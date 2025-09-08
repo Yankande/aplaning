@@ -1,0 +1,166 @@
+.btn-upgrade {
+  background-color: #6366f1;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-upgrade:hover {
+  background-color: #4f46e5;
+}
+
+.btn-upgrade-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Styles pour les cards d'abonnement */
+.plan-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.plan-card.recommended {
+  border-color: #6366f1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+}
+
+.plan-header {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.plan-recommended-badge {
+  background-color: #6366f1;
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.plan-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.plan-description {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.plan-price {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.plan-price-interval {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.plan-features {
+  padding: 16px;
+}
+
+.plan-feature-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.feature-icon {
+  margin-right: 8px;
+  color: #10b981;
+}
+
+.feature-name {
+  font-size: 14px;
+}
+
+.plan-footer {
+  padding: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Styles pour le tableau comparatif */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.comparison-table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  text-align: left;
+}
+
+.feature-included {
+  color: #10b981;
+}
+
+.feature-not-included {
+  color: #d1d5db;
+}
+
+/* Styles pour les statistiques d'utilisation */
+.usage-stat {
+  margin-bottom: 16px;
+}
+
+.usage-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.usage-bar {
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e5e7eb;
+  overflow: hidden;
+}
+
+.usage-progress {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.usage-low {
+  background-color: #10b981;
+}
+
+.usage-medium {
+  background-color: #f59e0b;
+}
+
+.usage-high {
+  background-color: #ef4444;
+}

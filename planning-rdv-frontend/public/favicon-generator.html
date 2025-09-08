@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Générateur de Favicon aplanning</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        .favicon-container { display: flex; align-items: center; gap: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Générateur de Favicon aplanning</h1>
+    <div class="favicon-container">
+        <canvas id="favicon32" width="32" height="32"></canvas>
+        <canvas id="favicon16" width="16" height="16"></canvas>
+    </div>
+    
+    <script>
+        function createFavicon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Fond bleu
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Coins arrondis
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, size * 0.15);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            
+            // Lettre A en blanc
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.6}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('A', size/2, size/2);
+            
+            // Point vert (indicateur actif)
+            ctx.fillStyle = '#10b981';
+            ctx.beginPath();
+            ctx.arc(size * 0.75, size * 0.25, size * 0.1, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+        
+        createFavicon('favicon32', 32);
+        createFavicon('favicon16', 16);
+    </script>
+</body>
+</html>
