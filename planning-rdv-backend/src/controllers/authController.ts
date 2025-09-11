@@ -69,7 +69,7 @@ class AuthController {
             <p>Vous pouvez maintenant vous connecter à la plateforme et commencer à gérer vos clients et rendez-vous.</p>
             <p>Pour activer votre compte, veuillez vérifier votre adresse email en cliquant sur le lien reçu dans un second email.</p>
             <br/>
-            <p style="color: #555; font-size: 0.95em;">Support technique APlanning</p>
+            <p style="color: #555; font-size: 0.95em;">Support technique Aplanning</p>
           </div>
         `
       });
@@ -248,7 +248,7 @@ class AuthController {
             <p>Ce lien est valable 10 minutes pour des raisons de sécurité.</p>
             <p>Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet email.</p>
             <br/>
-            <p style="color: #555; font-size: 0.95em;">Support technique APlanning</p>
+            <p style="color: #555; font-size: 0.95em;">Support technique Aplanning</p>
           </div>
         `
       });

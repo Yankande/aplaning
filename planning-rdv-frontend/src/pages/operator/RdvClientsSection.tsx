@@ -8,6 +8,8 @@ import {
 import ApiService from '@/services/api.service';
 import type { RendezVous, TypeRendezVous } from '@/types';
 import typeRendezVousService from '@/services/typeRendezVous.service';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 const RdvClientsSection: React.FC = () => {
   const [rdvs, setRdvs] = useState<RendezVous[]>([]);
@@ -46,7 +48,7 @@ const RdvClientsSection: React.FC = () => {
   };
 
   const fetchRdvs = async () => {
-    setLoading(true);
+    setLoading(true); // Définir l'état de chargement à true
     setError('');
     try {
       // Appel API backend pour récupérer les RDV de l'opérateur connecté
@@ -140,6 +142,121 @@ const RdvClientsSection: React.FC = () => {
     }
   };
 
+  // Fonction pour exporter les rendez-vous en PDF
+  const exportAppointmentsToPDF = () => {
+    try {
+      // Créer un nouveau document PDF
+      const doc = new jsPDF();
+      
+      // Ajouter le titre et la date
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString('fr-FR', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      
+      doc.setFontSize(18);
+      doc.text('Liste des rendez-vous clients', 105, 15, { align: 'center' });
+      
+      doc.setFontSize(12);
+      doc.text(`Généré le: ${formattedDate}`, 105, 25, { align: 'center' });
+      
+      if (statut) {
+        doc.text(`Filtre: ${statut}`, 105, 32, { align: 'center' });
+      }
+      
+      // Préparer les données pour le tableau
+      const tableData = rdvs.map(rdv => {
+        const typeNom = typeof rdv.typeRendezVous === 'string'
+          ? (typesRdv.find(t => String(t._id) === String(rdv.typeRendezVous))?.nom || 'Type inconnu')
+          : (rdv.typeRendezVous?.nom || 'Type non défini');
+          
+        const client = rdv.informationsClient?.nom && rdv.informationsClient?.prenom
+          ? `${rdv.informationsClient.nom} ${rdv.informationsClient.prenom}`
+          : (typeof rdv.client === 'string' ? rdv.client : 'Client inconnu');
+        
+        const date = rdv.dateHeure?.slice(0,10) || '';
+        const heure = rdv.dateHeure?.slice(11,16) || '';
+        
+        let statutAffiche = '';
+        switch(rdv.statut || 'PLANIFIE') {
+          case 'PLANIFIE': statutAffiche = 'Planifié'; break;
+          case 'CONFIRME': statutAffiche = 'Confirmé'; break;
+          case 'EN_COURS': statutAffiche = 'En cours'; break;
+          case 'TERMINE': statutAffiche = 'Terminé'; break;
+          case 'ANNULE': statutAffiche = 'Annulé'; break;
+          case 'REPORTE': statutAffiche = 'Reporté'; break;
+          default: statutAffiche = 'Non défini';
+        }
+        
+        return [client, typeNom, date, heure, statutAffiche];
+      });
+      
+      // Générer le tableau avec autoTable
+      autoTable(doc, {
+        startY: 40,
+        head: [['Client', 'Type', 'Date', 'Heure', 'Statut']],
+        body: tableData,
+        theme: 'striped',
+        headStyles: {
+          fillColor: [59, 130, 246], // Bleu
+          textColor: [255, 255, 255],
+          fontStyle: 'bold'
+        },
+        styles: {
+          fontSize: 10,
+          cellPadding: 3
+        },
+        columnStyles: {
+          0: { cellWidth: 50 }, // Client
+          1: { cellWidth: 40 }, // Type
+          2: { cellWidth: 25 }, // Date
+          3: { cellWidth: 20 }, // Heure
+          4: { cellWidth: 25 }  // Statut
+        }
+      });
+      
+      // Ajouter des statistiques
+      const finalY = (doc as any).lastAutoTable.finalY + 15;
+      
+      // Compter les rendez-vous par statut
+      const planifies = rdvs.filter(r => (r.statut || 'PLANIFIE') === 'PLANIFIE').length;
+      const confirmes = rdvs.filter(r => (r.statut || 'PLANIFIE') === 'CONFIRME').length;
+      const enCours = rdvs.filter(r => (r.statut || 'PLANIFIE') === 'EN_COURS').length;
+      const termines = rdvs.filter(r => (r.statut || 'PLANIFIE') === 'TERMINE').length;
+      const annules = rdvs.filter(r => (r.statut || 'PLANIFIE') === 'ANNULE').length;
+      
+      doc.setFontSize(14);
+      doc.text('Statistiques des rendez-vous', 20, finalY);
+      
+      doc.setFontSize(10);
+      doc.text(`Total: ${rdvs.length} rendez-vous`, 20, finalY + 10);
+      doc.text(`Planifiés: ${planifies}`, 20, finalY + 18);
+      doc.text(`Confirmés: ${confirmes}`, 20, finalY + 26);
+      doc.text(`En cours: ${enCours}`, 20, finalY + 34);
+      doc.text(`Terminés: ${termines}`, 20, finalY + 42);
+      doc.text(`Annulés: ${annules}`, 20, finalY + 50);
+      
+      // Ajouter le pied de page
+      const pageCount = doc.getNumberOfPages();
+      for (let i = 1; i <= pageCount; i++) {
+        doc.setPage(i);
+        doc.setFontSize(10);
+        doc.text(`Page ${i} sur ${pageCount}`, 105, 285, { align: 'center' });
+        doc.text(`Total: ${rdvs.length} rendez-vous`, 20, 285);
+        doc.text('© APLanning', 180, 285);
+      }
+      
+      // Télécharger le PDF
+      doc.save(`APLanning_Rendez-vous_${today.toISOString().split('T')[0]}.pdf`);
+      
+    } catch (error) {
+      console.error("Erreur lors de la génération du PDF:", error);
+      alert('Une erreur est survenue lors de la génération du PDF.');
+    }
+  };
+
   return (
     <div>
       <h2 className="text-xl font-bold mb-4">Liste des rendez-vous clients</h2>
@@ -163,6 +280,18 @@ const RdvClientsSection: React.FC = () => {
             <path d="M12 7v5l3 3"></path>
           </svg>
           Actualiser
+        </Button>
+        <Button
+          variant="outline"
+          onClick={exportAppointmentsToPDF}
+          className="flex items-center gap-1"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Exporter PDF
         </Button>
       </div>
       {loading ? (

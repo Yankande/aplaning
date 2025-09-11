@@ -195,6 +195,7 @@ class AuthService {
       
       // Utiliser la route correcte et envoyer le refreshToken dans le corps de la requête
       // Utilisation directe de fetch pour éviter l'intercepteur axios qui pourrait causer une boucle infinie
+      // Comme API_URL contient déjà /api, on utilise directement /auth/refresh-token
       const response = await fetch(`${API_URL}/auth/refresh-token`, {
         method: 'POST',
         headers: {

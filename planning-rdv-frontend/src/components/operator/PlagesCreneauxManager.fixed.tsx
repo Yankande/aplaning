@@ -254,7 +254,12 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
       
       let response;
       if (editMode && formData._id) {
-        response = await apiService.updatePlageCreneau(formData._id, payload);
+        // Ajouter regenererCreneaux: true pour forcer la régénération des créneaux
+        const updatePayload = {
+          ...payload,
+          regenererCreneaux: true
+        };
+        response = await apiService.updatePlageCreneau(formData._id, updatePayload);
       } else {
         response = await apiService.createPlageCreneau(payload);
       }

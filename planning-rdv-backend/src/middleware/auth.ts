@@ -84,3 +84,39 @@ export const autorisation = (roles: string[]) => {
     next();
   };
 };
+
+// Middleware d'authentification optionnelle
+// Utile pour les routes qui peuvent être utilisées par des utilisateurs authentifiés ou non
+export const optionalAuthentication = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const token = req.header('Authorization')?.replace('Bearer ', '');
+    
+    if (!token) {
+      // Si pas de token, on continue simplement sans définir req.user
+      console.log('AUTH OPTIONAL - Aucun token fourni, continue sans authentification');
+      return next();
+    }
+
+    const secret = process.env.JWT_SECRET || 'default-secret';
+    try {
+      const decoded = jwt.verify(token, secret) as IJWTPayload;
+      req.user = {
+        userId: decoded.userId || (decoded as any)._id || '',
+        email: decoded.email,
+        role: decoded.role,
+        iat: decoded.iat,
+        exp: decoded.exp
+      };
+      console.log('AUTH OPTIONAL - Utilisateur authentifié:', req.user);
+    } catch (tokenError) {
+      // En cas d'erreur de token, on continue sans authentification
+      console.log('AUTH OPTIONAL - Token invalide, continue sans authentification');
+    }
+    
+    next();
+  } catch (error) {
+    // En cas d'erreur, on continue sans authentification
+    console.log('AUTH OPTIONAL - Erreur générale, continue sans authentification');
+    next();
+  }
+};

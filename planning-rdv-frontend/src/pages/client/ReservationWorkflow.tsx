@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Calendar, Clock, User, Mail, Phone, FileText, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import SelecteurCreneau from '../../components/calendrier/SelecteurCreneau.new';
+import SelecteurCreneau from '../../components/calendrier/SelecteurCreneau';
 import ConfirmationReservationComplete from '@/components/rdv/ConfirmationReservationComplete';
 import ErrorModal from '@/components/ui/error-modal';
 import { useToast } from '@/hooks/use-toast';
@@ -16,7 +16,7 @@ interface TypeRendezVous {
   formulaire?: any;
 }
 
-import type { Creneau } from '@/components/calendrier/SelecteurCreneau.new';
+import type { Creneau } from '@/components/calendrier/SelecteurCreneau';
 
 interface InformationsClient {
   prenom: string;

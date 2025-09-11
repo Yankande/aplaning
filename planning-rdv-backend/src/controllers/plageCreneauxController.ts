@@ -213,12 +213,24 @@ export const mettreAJourPlageCreneau = async (req: Request, res: Response): Prom
 
     const plageMiseAJour = await plage.save();
 
-    // Regénérer les créneaux futurs si nécessaire
-    const regenerer = updateData.regenererCreneaux === true || statutChange;
+    // Déterminer si nous devons régénérer les créneaux
+    // Forcer la régénération si les horaires ou la durée ont changé
+    const horaireChange = updateData.heureDebut !== undefined || 
+                        updateData.heureFin !== undefined || 
+                        updateData.dureeCreneau !== undefined ||
+                        updateData.frequence !== undefined ||
+                        updateData.jours !== undefined ||
+                        updateData.exceptions !== undefined;
+                        
+    const regenerer = updateData.regenererCreneaux === true || 
+                      statutChange || 
+                      horaireChange;
+                      
     let creneauxGeneres = 0;
     
     if (regenerer) {
       console.log(`[DEBUG] Régénération des créneaux pour la plage ${plage._id} (statut: ${plage.statut})`);
+      console.log(`[DEBUG] Raison: ${statutChange ? 'Changement de statut' : (horaireChange ? 'Changement d\'horaires' : 'Demande explicite')}`);
       
       // Supprimer les créneaux futurs non réservés
       const dateActuelle = new Date();

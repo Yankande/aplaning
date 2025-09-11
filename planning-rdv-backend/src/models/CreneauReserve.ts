@@ -7,7 +7,7 @@ export interface ICreneauReserve extends Document {
   plageCreneauId?: mongoose.Types.ObjectId;
   dateHeure: Date;
   duree: number;
-  statut: 'DISPONIBLE' | 'RESERVE' | 'CONFIRME' | 'ANNULE' | 'TERMINE';
+  statut: 'DISPONIBLE' | 'RESERVE' | 'CONFIRME' | 'ANNULE' | 'TERMINE' | 'COMPLET';
   client?: mongoose.Types.ObjectId;
   informationsClient?: any; // Données du formulaire dynamique
   codeConfirmation: string;
@@ -55,7 +55,7 @@ const creneauReserveSchema = new Schema<ICreneauReserve>({
   },
   statut: {
     type: String,
-    enum: ['DISPONIBLE', 'RESERVE', 'CONFIRME', 'ANNULE', 'TERMINE'],
+    enum: ['DISPONIBLE', 'RESERVE', 'CONFIRME', 'ANNULE', 'TERMINE', 'COMPLET'],
     default: 'DISPONIBLE'
   },
   client: {

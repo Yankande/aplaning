@@ -116,5 +116,7 @@ export interface CreneauDisponibleResponse {
   };
   statut: string;
   nombreMaxRdv: number;
+  capaciteMax?: number; // Nouvelle propriété pour la capacité maximale
+  placesRestantes?: number; // Nouvelle propriété pour les places restantes
   operateur: string;  // ID de l'opérateur
 }

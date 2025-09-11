@@ -18,7 +18,8 @@ import {
   Bell,
   Search,
   Tags,
-  List
+  List,
+  Link as LinkIcon,
   // CreditCard - Temporairement non utilisé
 } from 'lucide-react';
 
@@ -65,13 +66,13 @@ const OperatorLayout: React.FC = () => {
       current: location.pathname.startsWith('/operateur/planning')
     },
     {
-      name: 'Plages de Créneaux',
+      name: 'Plages créneaux',
       href: '/operateur/plages-creneaux',
       icon: Clock,
       current: location.pathname.startsWith('/operateur/plages-creneaux') || location.pathname.startsWith('/operateur/creneaux')
     },
     {
-      name: 'Types de Créneaux',
+      name: 'Types créneaux',
       href: '/operateur/types-creneaux',
       icon: Tags,
       current: location.pathname.startsWith('/operateur/types-creneaux')
@@ -89,7 +90,13 @@ const OperatorLayout: React.FC = () => {
       current: location.pathname.startsWith('/operateur/clients')
     },
     {
-      name: 'Gestion RDV clients',
+      name: 'Liens partagés',
+      href: '/operateur/liens-partage',
+      icon: LinkIcon,
+      current: location.pathname.startsWith('/operateur/liens-partage')
+    },
+    {
+      name: 'Rendez-vous clients',
       href: '/operateur/gestion-rdv-clients',
       icon: List,
       current: location.pathname.startsWith('/operateur/gestion-rdv-clients')

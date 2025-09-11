@@ -10,6 +10,7 @@ import rendezVousRoutes from './routes/rendezVous';
 import typesRendezVousRoutes from './routes/typesRendezVous';
 import formulairesRoutes from './routes/formulaires';
 import creneauxRoutes from './routes/creneaux';
+import creneauxCapaciteRoutes from './routes/creneauxCapacite';
 import plagesCreneauxRoutes from './routes/plagesCreneaux';
 import operateursRoutes from './routes/operateurs';
 import notificationsRoutes from './routes/notifications';
@@ -17,6 +18,8 @@ import adminRoutes from './routes/admin';
 import operateurTypesRdvRoutes from './routes/operateurTypesRdv';
 import operateurClientsRoutes from './routes/operateurClients';
 import operateurCreneauxRoutes from './routes/operateurCreneaux';
+import operateurLiensPartageRoutes from './routes/operateurLiensPartage';
+import publicLiensPartageRoutes from './routes/publicLiensPartage';
 import clientRoutes from './routes/client';
 import newsletterRoutes from './routes/newsletter';
 import { connectDB } from './config/database';
@@ -74,6 +77,8 @@ app.get('/', (req, res) => {
       operatorTypeRdv: '/api/operateur/types-rdv',
       operatorClients: '/api/operateur/clients',
       operatorCreneaux: '/api/operateur/creneaux',
+      operatorSharedLinks: '/api/operateur/liens-partage',
+      publicSharedLinks: '/api/public',
       formulaires: '/api/formulaires',
       operateurs: '/api/operateurs',
       notifications: '/api/notifications',
@@ -108,12 +113,15 @@ app.use('/api/types-rdv', typesRendezVousRoutes);
 app.use('/api/operateur/types-rdv', operateurTypesRdvRoutes);
 app.use('/api/operateur/clients', operateurClientsRoutes);
 app.use('/api/operateur/creneaux', operateurCreneauxRoutes);
+app.use('/api/operateur/liens-partage', operateurLiensPartageRoutes);
+app.use('/api/public', publicLiensPartageRoutes);
 app.use('/api/formulaires', formulairesRoutes);
 app.use('/api/operateurs', operateursRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/plages-creneaux', plagesCreneauxRoutes);
 app.use('/api/client', clientRoutes);
 app.use('/api/newsletter', newsletterRoutes);
+app.use('/api/creneaux-capacite', creneauxCapaciteRoutes);
 app.use('/api', creneauxRoutes);
 
 // Middleware de gestion d'erreurs
@@ -141,6 +149,8 @@ app.use((req, res, next) => {
       'GET /api/types-rdv',
       'GET /api/operateur/types-rdv',
       'GET /api/operateur/clients',
+      'GET /api/operateur/liens-partage',
+      'GET /api/public/rdv-token/{token}',
       'GET /api/formulaires',
       'GET /api/operateurs',
       'GET /api/notifications',

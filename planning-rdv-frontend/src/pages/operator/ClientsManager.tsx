@@ -14,7 +14,11 @@ import {
   Filter,
   Download,
   Eye,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -46,7 +50,7 @@ interface Client {
   statut: 'actif' | 'inactif' | 'suspendu';
   nombreRdv: number;
   dernierRdv?: string;
-  dateInscription: Date;
+  dateInscription: Date | string;
   notes?: string;
 }
 
@@ -60,6 +64,7 @@ export default function ClientsManager() {
   const [statusFilter, setStatusFilter] = useState<string>('tous');
   const [activeTab, setActiveTab] = useState('liste');
   const [isLoading, setIsLoading] = useState(false);
+  const [expandedClients, setExpandedClients] = useState<Record<string, boolean>>({});
 
   // Fonction utilitaire pour formater une date pour input[type="date"]
   const formatDateForInput = (dateStr: string | undefined): string => {
@@ -75,10 +80,10 @@ export default function ClientsManager() {
   };
 
   // Fonction utilitaire pour formater une date pour l'affichage
-  const formatDateForDisplay = (dateStr: string | undefined): string => {
-    if (!dateStr) return 'Date inconnue';
+  const formatDateForDisplay = (dateInput: string | Date | undefined): string => {
+    if (!dateInput) return 'Date inconnue';
     try {
-      const date = new Date(dateStr);
+      const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
       if (isNaN(date.getTime())) return 'Date invalide';
       return date.toLocaleDateString('fr-FR', { 
         day: 'numeric', 
@@ -263,16 +268,24 @@ export default function ClientsManager() {
     setSelectedClient(null);
   };
 
+  // Function to toggle expanded client cards
+  const toggleClientExpanded = (clientId: string) => {
+    setExpandedClients(prev => ({
+      ...prev,
+      [clientId]: !prev[clientId]
+    }));
+  };
+
  
 
   const getStatutBadge = (statut: Client['statut']) => {
     switch (statut) {
       case 'actif':
-        return <Badge className="bg-green-100 text-green-800">Actif</Badge>;
+        return <Badge className="bg-green-100 text-green-800 border border-green-200">Actif</Badge>;
       case 'inactif':
-        return <Badge className="bg-gray-100 text-gray-800">Inactif</Badge>;
+        return <Badge className="bg-gray-100 text-gray-800 border border-gray-200">Inactif</Badge>;
       case 'suspendu':
-        return <Badge className="bg-red-100 text-red-800">Suspendu</Badge>;
+        return <Badge className="bg-red-100 text-red-800 border border-red-200">Suspendu</Badge>;
       default:
         return <Badge variant="outline">{statut}</Badge>;
     }
@@ -281,19 +294,79 @@ export default function ClientsManager() {
  
 
   const exportClients = () => {
-    // Simulation de l'export
-    const data = filteredClients.map(client => ({
-      Nom: client.nom,
-      Prénom: client.prenom,
-      Email: client.email,
-      Téléphone: client.telephone,
-      Statut: client.statut,
-      'Nombre RDV': client.nombreRdv,
-      'Date inscription': client.dateInscription.toLocaleDateString('fr-FR'),
-    }));
-    
-    console.log('Export clients:', data);
-    alert('Export réalisé ! (voir console)');
+    try {
+      // Créer un nouveau document PDF
+      const doc = new jsPDF();
+      
+      // Ajouter le titre et la date
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString('fr-FR', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      
+      doc.setFontSize(18);
+      doc.text('Liste des clients', 105, 15, { align: 'center' });
+      
+      doc.setFontSize(12);
+      doc.text(`Généré le: ${formattedDate}`, 105, 25, { align: 'center' });
+      
+      // Préparer les données pour le tableau
+      const tableData = filteredClients.map(client => [
+        client.nom,
+        client.prenom,
+        client.email,
+        client.telephone || '',
+        client.statut === 'actif' ? 'Actif' : 
+          client.statut === 'inactif' ? 'Inactif' : 'Suspendu',
+        client.nombreRdv.toString(),
+        client.dateInscription ? new Date(client.dateInscription).toLocaleDateString('fr-FR') : ''
+      ]);
+      
+      // Générer le tableau avec autoTable
+      autoTable(doc, {
+        startY: 35,
+        head: [['Nom', 'Prénom', 'Email', 'Téléphone', 'Statut', 'Nombre RDV', 'Date inscription']],
+        body: tableData,
+        theme: 'striped',
+        headStyles: {
+          fillColor: [59, 130, 246], // Bleu
+          textColor: [255, 255, 255],
+          fontStyle: 'bold'
+        },
+        styles: {
+          fontSize: 10,
+          cellPadding: 3
+        },
+        columnStyles: {
+          0: { cellWidth: 25 }, // Nom
+          1: { cellWidth: 25 }, // Prénom
+          2: { cellWidth: 45 }, // Email
+          3: { cellWidth: 25 }, // Téléphone
+          4: { cellWidth: 20 }, // Statut
+          5: { cellWidth: 20 }, // Nombre RDV
+          6: { cellWidth: 25 }  // Date inscription
+        }
+      });
+      
+      // Ajouter le pied de page avec le nombre total de clients
+      const pageCount = doc.getNumberOfPages();
+      for (let i = 1; i <= pageCount; i++) {
+        doc.setPage(i);
+        doc.setFontSize(10);
+        doc.text(`Page ${i} sur ${pageCount}`, 105, 285, { align: 'center' });
+        doc.text(`Total: ${filteredClients.length} clients`, 20, 285);
+        doc.text('© APLanning', 180, 285);
+      }
+      
+      // Télécharger le PDF
+      doc.save(`APLanning_Clients_${today.toISOString().split('T')[0]}.pdf`);
+      
+    } catch (error) {
+      console.error("Erreur lors de la génération du PDF:", error);
+      alert('Une erreur est survenue lors de la génération du PDF.');
+    }
   };
 
   return (
@@ -403,23 +476,104 @@ export default function ClientsManager() {
                           </div>
                         </div>
                         
-                        {client.adresse ? (
+                        {client.adresse && (
                           <div className="flex items-center gap-2 mt-2 text-xs sm:text-sm text-gray-500">
                             <MapPin className="h-4 w-4 flex-shrink-0" />
                             <span className="truncate">{client.adresse}</span>
                           </div>
-                        ) : null}
+                        )}
                         
-                        {client.dateNaissance ? (
+                        {client.dateNaissance && (
                           <div className="flex items-center gap-2 mt-2 text-xs sm:text-sm text-gray-500">
                             <Calendar className="h-4 w-4 flex-shrink-0" />
                             <span>Né(e) le {formatDateForDisplay(client.dateNaissance)}</span>
                           </div>
-                        ) : null}
+                        )}
+                        
+                        {client.dateInscription && (
+                          <div className="flex items-center gap-2 mt-2 text-xs sm:text-sm text-gray-500">
+                            <Calendar className="h-4 w-4 flex-shrink-0" />
+                            <span>Inscrit(e) le {formatDateForDisplay(client.dateInscription.toString())}</span>
+                          </div>
+                        )}
+                        
+                        {client.dernierRdv && (
+                          <div className="flex items-center gap-2 mt-2 text-xs sm:text-sm text-gray-500">
+                            <Calendar className="h-4 w-4 flex-shrink-0 text-blue-500" />
+                            <span>Dernier RDV: {formatDateForDisplay(client.dernierRdv)}</span>
+                          </div>
+                        )}
                         
                         {client.notes && (
                           <div className="mt-1 sm:mt-2 text-xs sm:text-sm text-gray-600 bg-gray-50 p-2 rounded">
                             {client.notes}
+                          </div>
+                        )}
+                        
+                        {expandedClients[client._id] && (
+                          <div className="mt-4 p-3 bg-blue-50 rounded-md border border-blue-100">
+                            <h4 className="font-medium text-sm text-blue-700 mb-2">Informations détaillées</h4>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                              <div>
+                                <p className="text-gray-500 text-xs">Identifiant</p>
+                                <p className="text-gray-700">{client._id || 'N/A'}</p>
+                              </div>
+                              
+                              {client.email && (
+                                <div>
+                                  <p className="text-gray-500 text-xs">Email</p>
+                                  <p className="text-gray-700">{client.email}</p>
+                                </div>
+                              )}
+                              
+                              {client.telephone && (
+                                <div>
+                                  <p className="text-gray-500 text-xs">Téléphone</p>
+                                  <p className="text-gray-700">{client.telephone}</p>
+                                </div>
+                              )}
+                              
+                              {client.adresse && (
+                                <div>
+                                  <p className="text-gray-500 text-xs">Adresse</p>
+                                  <p className="text-gray-700">{client.adresse}</p>
+                                </div>
+                              )}
+                              
+                              {client.dateNaissance && (
+                                <div>
+                                  <p className="text-gray-500 text-xs">Date de naissance</p>
+                                  <p className="text-gray-700">{formatDateForDisplay(client.dateNaissance)}</p>
+                                </div>
+                              )}
+                              
+                              {client.typeDocument && client.numeroDocument && (
+                                <div>
+                                  <p className="text-gray-500 text-xs">Document d'identité</p>
+                                  <p className="text-gray-700">{client.typeDocument.toUpperCase()} - {client.numeroDocument}</p>
+                                </div>
+                              )}
+                              
+                              {client.dateInscription && (
+                                <div>
+                                  <p className="text-gray-500 text-xs">Date d'inscription</p>
+                                  <p className="text-gray-700">{formatDateForDisplay(client.dateInscription.toString())}</p>
+                                </div>
+                              )}
+                              
+                              {client.dernierRdv && (
+                                <div>
+                                  <p className="text-gray-500 text-xs">Dernier rendez-vous</p>
+                                  <p className="text-gray-700">{formatDateForDisplay(client.dernierRdv)}</p>
+                                </div>
+                              )}
+                              
+                              <div>
+                                <p className="text-gray-500 text-xs">Nombre de rendez-vous</p>
+                                <p className="text-gray-700">{client.nombreRdv || 0}</p>
+                              </div>
+                            </div>
                           </div>
                         )}
                       </div>
@@ -438,6 +592,22 @@ export default function ClientsManager() {
                           }}
                         >
                           <Eye className="h-3.5 w-3.5" />
+                        </Button>
+                        <Button 
+                          size="sm"
+                          variant="outline"
+                          className="h-8 w-8 p-0"
+                          title="Développer les détails"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleClientExpanded(client._id);
+                          }}
+                        >
+                          {expandedClients[client._id] ? (
+                            <ChevronUp className="h-3.5 w-3.5" />
+                          ) : (
+                            <ChevronDown className="h-3.5 w-3.5" />
+                          )}
                         </Button>
                         <Button 
                           size="sm"
@@ -532,7 +702,7 @@ export default function ClientsManager() {
               </CardHeader>
               <CardContent>
                 <div className="text-xl sm:text-2xl font-bold">
-                  {clients.length > 0 ? Math.round(clients.reduce((acc, c) => acc + c.nombreRdv, 0) / clients.length) : 0}
+                  {clients.length > 0 ? Math.round(clients.reduce((acc, c) => acc + (c.nombreRdv || 0), 0) / clients.length) : 0}
                 </div>
                 <p className="text-xs text-muted-foreground">
                   RDV par client

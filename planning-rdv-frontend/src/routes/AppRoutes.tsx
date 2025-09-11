@@ -6,6 +6,7 @@ import PublicLayout from '../components/layouts/PublicLayout';
 import AdminLayout from '../components/layouts/AdminLayout';
 import OperatorLayout from '../components/layouts/OperatorLayout';
 import ClientLayout from '../components/layouts/ClientLayout';
+import MinimalLayout from '../components/layouts/MinimalLayout';
 
 // Pages publiques
 import HomePageNew from '../pages/public/HomePageNew';
@@ -13,6 +14,8 @@ import AboutPage from '../pages/public/AboutPage';
 import PrendreRdvPage from '../pages/public/PrendreRdvPage';
 import ReservationPage from '../pages/public/ReservationPage';
 import OperatorClientHomePage from '../pages/public/OperatorClientHomePage';
+import PriseRdvSharedLink from '../pages/public/PriseRdvSharedLink';
+import ConfirmationRdvPage from '../pages/public/ConfirmationRdvPage';
 import ComptesTestPage from '../pages/ComptesTestPage';
 import ConnexionUrlsPage from '../pages/ConnexionUrlsPage';
 import TestNotifications from '../pages/TestNotifications';
@@ -33,6 +36,8 @@ import OperateurNotifications from '../pages/operator/OperateurNotifications';
 import AbonnementOperateur from '../pages/operator/AbonnementOperateur';
 import RdvClientsPage from '../pages/operator/rdv-clients';
 import GestionRdvClientsPage from '../pages/operator/gestion-rdv-clients';
+import RapportsOperateur from '../pages/operator/RapportsOperateur';
+import LiensPartagePage from '../pages/operator/LiensPartagePage';
 // OperatorProfile est redirigé vers ConfigurationOperateur
 
 // Pages client
@@ -105,6 +110,13 @@ const AppRoutes: React.FC = () => {
         {/* Route admin login séparée */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
 
+        {/* Routes pour les liens partagés - sans header ni footer */}
+        <Route path="/" element={<MinimalLayout />}>
+          <Route path="rdv/:token" element={<PriseRdvSharedLink />} />
+          <Route path="rdv-token/:token" element={<PriseRdvSharedLink />} />
+          <Route path="confirmation-rdv/:id" element={<ConfirmationRdvPage />} />
+        </Route>
+
         {/* Routes opérateur protégées */}
         <Route path="/operateur/*" element={
           <OperatorProtectedRoute>
@@ -123,10 +135,11 @@ const AppRoutes: React.FC = () => {
           <Route path="rdv-clients" element={<RdvClientsPage />} />
           <Route path="gestion-rdv-clients" element={<GestionRdvClientsPage />} />
           <Route path="parametres" element={<ParametresOperateur />} />
-          <Route path="rapports" element={<div>Rapports à implémenter</div>} />
+          <Route path="rapports" element={<RapportsOperateur />} />
           <Route path="configuration" element={<ConfigurationOperateur />} />
           <Route path="notifications" element={<OperateurNotifications />} />
           <Route path="abonnement" element={<AbonnementOperateur />} />
+          <Route path="liens-partage" element={<LiensPartagePage />} />
         </Route>
 
         {/* Routes client protégées */}

@@ -1,15 +1,11 @@
 
 import express from 'express';
 import typeRendezVousController from '../controllers/typeRendezVousController';
-import { getPlagesDisponiblesByType } from '../controllers/plagesController';
 
 const router = express.Router();
 
 // Route pour obtenir les créneaux disponibles pour un type de RDV
 router.get('/:id/creneaux-disponibles', typeRendezVousController.obtenirCreneauxDisponibles);
-
-// Nouvelle route pour obtenir les plages disponibles (jours disponibles) pour un type de RDV
-router.get('/:id/plages-disponibles', getPlagesDisponiblesByType);
 
 // Route de test simple
 router.get('/test', (req, res) => {

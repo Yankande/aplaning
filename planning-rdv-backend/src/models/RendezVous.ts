@@ -5,6 +5,7 @@ export interface IRendezVous extends Document {
   client: mongoose.Types.ObjectId | string;
   operateur: mongoose.Types.ObjectId | string;
   typeRendezVous: mongoose.Types.ObjectId | string;
+  creneauId?: mongoose.Types.ObjectId | string; // Référence au créneau réservé
   dateHeure: Date;
   duree: number; // en minutes
   statut: 'PLANIFIE' | 'CONFIRME' | 'EN_COURS' | 'TERMINE' | 'ANNULE' | 'REPORTE';
@@ -36,6 +37,10 @@ const RendezVousSchema = new Schema<IRendezVous>({
     type: Schema.Types.ObjectId,
     ref: 'TypeRendezVous',
     required: true
+  },
+  creneauId: {
+    type: Schema.Types.ObjectId,
+    ref: 'CreneauReserve'
   },
   dateHeure: {
     type: Date,

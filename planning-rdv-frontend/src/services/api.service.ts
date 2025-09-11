@@ -48,14 +48,10 @@ class ApiService {
     
     // Construire la chaîne de requête
     const queryString = Object.keys(query).length ? `?${new URLSearchParams(query).toString()}` : '';
-    const endpoint = `/types-rdv/${typeId}/creneaux-disponibles${queryString}`;
     
-    // console.log('Requête créneaux client:', {
-    //   endpoint,
-    //   typeId,
-    //   dateFrom: query.dateFrom,
-    //   dateTo: query.dateTo
-    // });
+    // Utiliser le nouvel endpoint pour les créneaux avec capacité
+    // S'assurer qu'il y a un slash entre le préfixe et le chemin
+    const endpoint = `/creneaux-capacite?typeRdvId=${typeId}${queryString ? '&' + queryString.substring(1) : ''}`;
     
     try {
       const response = await this.get<ApiResponse<any[]>>(endpoint);
@@ -66,62 +62,18 @@ class ApiService {
     }
   }
   
-  // Nouvelle méthode pour récupérer les plages de créneaux (jours disponibles) pour un type de RDV
-  async getPlagesDisponiblesClient(typeId: string, params?: any): Promise<ApiResponse<any>> {
-    const query = params ? { ...params } : {};
-    delete query.typeId;
-    
-    // Validation du typeId
-    if (!typeId) {
-      throw new Error('Type de rendez-vous requis');
-    }
-    
-    // Si aucune date n'est fournie, ajouter la date du jour comme date minimale
-    if (!query.dateFrom) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      query.dateFrom = today.toISOString();
-    }
-    
-    // Formater les dates
-    if (query.dateFrom) {
-      if (typeof query.dateFrom === 'object' && query.dateFrom instanceof Date) {
-        query.dateFrom = query.dateFrom.toISOString();
-      } else if (typeof query.dateFrom === 'string' && !query.dateFrom.includes('T')) {
-        const date = new Date(query.dateFrom);
-        date.setHours(0, 0, 0, 0);
-        query.dateFrom = date.toISOString();
-      }
-    }
-    
-    if (query.dateTo) {
-      if (typeof query.dateTo === 'object' && query.dateTo instanceof Date) {
-        query.dateTo = query.dateTo.toISOString();
-      } else if (typeof query.dateTo === 'string' && !query.dateTo.includes('T')) {
-        const date = new Date(query.dateTo);
-        date.setHours(23, 59, 59, 999);
-        query.dateTo = date.toISOString();
-      }
-    }
-    
-    // Construire la chaîne de requête
-    const queryString = Object.keys(query).length ? `?${new URLSearchParams(query).toString()}` : '';
-    const endpoint = `/types-rdv/${typeId}/plages-disponibles${queryString}`;
-    
-    console.log('Requête plages client:', {
-      endpoint,
-      typeId,
-      dateFrom: query.dateFrom,
-      dateTo: query.dateTo
-    });
-    
-    try {
-      const response = await this.get<ApiResponse<any>>(endpoint);
-      return response;
-    } catch (error) {
-      console.error('Erreur lors de la récupération des plages disponibles:', error);
-      throw error;
-    }
+  // Méthodes pour les créneaux avec capacité
+  async getCreneauxAvecCapacite(params?: any): Promise<ApiResponse<any[]>> {
+    const queryString = params ? `?${new URLSearchParams(params).toString()}` : '';
+    return this.get<ApiResponse<any[]>>(`/creneaux-capacite${queryString}`);
+  }
+
+  async reserverCreneauAvecCapacite(reservationData: any): Promise<ApiResponse<any>> {
+    return this.post<ApiResponse<any>>('/creneaux-capacite/reserver', reservationData);
+  }
+
+  async annulerReservationCreneau(params: { rendezVousId?: string; codeConfirmation?: string }): Promise<ApiResponse<any>> {
+    return this.post<ApiResponse<any>>('/creneaux-capacite/annuler', params);
   }
   
   // Nouvelle méthode pour récupérer les rendez-vous côté client
@@ -169,6 +121,35 @@ class ApiService {
       console.error(`Erreur lors de l'annulation du RDV ${rdvId}:`, error);
       throw error;
     }
+  }
+  
+  // Méthodes pour les liens partageables
+  async getOperatorSharedLinks(): Promise<ApiResponse<any[]>> {
+    return this.get<ApiResponse<any[]>>('/operateur/liens-partage');
+  }
+
+  async createSharedLink(data: { nom: string; description?: string; dureeJours?: number }): Promise<ApiResponse<any>> {
+    return this.post<ApiResponse<any>>('/operateur/liens-partage', data);
+  }
+
+  async toggleSharedLinkStatus(linkId: string): Promise<ApiResponse<any>> {
+    return this.patch<ApiResponse<any>>(`/operateur/liens-partage/${linkId}/toggle`, {});
+  }
+
+  async deleteSharedLink(linkId: string): Promise<ApiResponse<any>> {
+    return this.delete<ApiResponse<any>>(`/operateur/liens-partage/${linkId}`);
+  }
+
+  async verifySharedToken(token: string): Promise<ApiResponse<any>> {
+    return this.get<ApiResponse<any>>(`/public/rdv-token/${token}`);
+  }
+
+  async getOperateurTypesRdvPublic(operateurId: string): Promise<ApiResponse<any[]>> {
+    return this.get<ApiResponse<any[]>>(`/public/operateur/${operateurId}/types-rdv`);
+  }
+
+  async createSharedLinkAppointment(rdvData: any): Promise<ApiResponse<any>> {
+    return this.post<ApiResponse<any>>('/public/rdv-token', rdvData);
   }
   
   // Méthode pour supprimer définitivement un rendez-vous annulé
@@ -298,6 +279,13 @@ class ApiService {
   async put<T>(endpoint: string, data?: any): Promise<T> {
     return this.request<T>(endpoint, {
       method: 'PUT',
+      body: data ? JSON.stringify(data) : undefined,
+    });
+  }
+
+  async patch<T>(endpoint: string, data?: any): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: 'PATCH',
       body: data ? JSON.stringify(data) : undefined,
     });
   }

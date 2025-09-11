@@ -157,8 +157,26 @@ export interface IJWTPayload {
   userId: string;
   email: string;
   role: string;
+  id?: string; // Added to match how it's used in authMiddleware
   iat?: number;
   exp?: number;
+}
+
+// Types pour les liens partagés
+export interface ISharedLink extends Document {
+  _id: string;
+  operateur: string; // ID de l'opérateur créateur
+  nom: string;
+  description?: string;
+  token: string;
+  actif: boolean;
+  dateCreation: Date;
+  dateExpiration?: Date;
+  utilisations: number;
+  
+  // Méthodes
+  estExpire(): boolean;
+  incrementerUtilisations(): Promise<ISharedLink>;
 }
 
 // Types pour les requêtes API
