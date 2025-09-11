@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>A-Planning</title>
+    <defs>
+        <linearGradient x1="0%" y1="0%" x2="100%" y2="100%" id="gradient">
+            <stop stop-color="#6C63FF" offset="0%"></stop>
+            <stop stop-color="#9C27B0" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect fill="#1E1E1E" x="0" y="0" width="32" height="32" rx="6"></rect>
+        <path d="M16,4 C22.6274,4 28,9.37258 28,16 C28,22.6274 22.6274,28 16,28 C9.37258,28 4,22.6274 4,16 C4,9.37258 9.37258,4 16,4 Z" fill="url(#gradient)" fill-rule="nonzero"></path>
+        <text font-family="Poppins-Bold, Poppins" font-size="16" font-weight="bold" fill="#FFFFFF">
+            <tspan x="9" y="21">A</tspan>
+        </text>
+        <path d="M16,8 L19,14 L13,14 L16,8 Z" fill="#FFFFFF" fill-rule="nonzero"></path>
+    </g>
+</svg>
