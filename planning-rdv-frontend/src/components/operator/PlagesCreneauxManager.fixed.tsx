@@ -134,7 +134,7 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
         setPlages((plagesResponse as any).data);
       }
     } catch (error) {
-      console.error('Erreur lors du chargement des données:', error);
+      //console.error('Erreur lors du chargement des données:', error);
       toast({
         title: 'Erreur',
         description: 'Impossible de charger les données',
@@ -250,7 +250,7 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
         dateFin: formData.dateFin ? new Date(formData.dateFin).toISOString().split('T')[0] : ''
       };
       
-      console.log("Envoi des données de plage:", payload);
+     // console.log("Envoi des données de plage:", payload);
       
       let response;
       if (editMode && formData._id) {
@@ -277,7 +277,7 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
         if (onCreated) onCreated();
       }
     } catch (error) {
-      console.error('Erreur lors de la création/modification de la plage:', error);
+    //  console.error('Erreur lors de la création/modification de la plage:', error);
       toast({
         title: 'Erreur',
         description: 'Impossible de sauvegarder la plage de créneaux',
@@ -304,7 +304,7 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
         loadData();
       }
     } catch (error) {
-      console.error('Erreur lors de la suppression de la plage:', error);
+   //   console.error('Erreur lors de la suppression de la plage:', error);
       toast({
         title: 'Erreur',
         description: 'Impossible de supprimer la plage de créneaux',
@@ -319,7 +319,7 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
     try {
       // Vérifier les données de plage avant le formatage
       if (!plage) {
-        console.error("Données de plage invalides:", plage);
+       // console.error("Données de plage invalides:", plage);
         return;
       }
       
@@ -334,11 +334,11 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
           if (!isNaN(dateDebutObj.getTime())) {
             dateDebut = dateDebutObj.toISOString().split('T')[0];
           } else {
-            console.warn("Date de début invalide:", plage.dateDebut);
+         //   console.warn("Date de début invalide:", plage.dateDebut);
             dateDebut = new Date().toISOString().split('T')[0]; // Date par défaut
           }
         } catch (e) {
-          console.error("Erreur lors du formatage de la date de début:", e);
+        //  console.error("Erreur lors du formatage de la date de début:", e);
           dateDebut = new Date().toISOString().split('T')[0]; // Date par défaut
         }
       } else {
@@ -352,12 +352,12 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
           if (!isNaN(dateFinObj.getTime())) {
             dateFin = dateFinObj.toISOString().split('T')[0];
           } else {
-            console.warn("Date de fin invalide:", plage.dateFin);
+         //   console.warn("Date de fin invalide:", plage.dateFin);
             // Date par défaut: aujourd'hui + 30 jours
             dateFin = new Date(Date.now() + 30*24*60*60*1000).toISOString().split('T')[0];
           }
         } catch (e) {
-          console.error("Erreur lors du formatage de la date de fin:", e);
+         // console.error("Erreur lors du formatage de la date de fin:", e);
           // Date par défaut: aujourd'hui + 30 jours
           dateFin = new Date(Date.now() + 30*24*60*60*1000).toISOString().split('T')[0];
         }
@@ -374,7 +374,7 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
       if (plage.heureDebut && timeRegex.test(plage.heureDebut)) {
         heureDebut = plage.heureDebut;
       } else {
-        console.warn("Format d'heure de début invalide, utilisation de la valeur par défaut:", plage.heureDebut);
+       // console.warn("Format d'heure de début invalide, utilisation de la valeur par défaut:", plage.heureDebut);
       }
       
       let heureFin = '17:00';
@@ -384,13 +384,13 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
         console.warn("Format d'heure de fin invalide, utilisation de la valeur par défaut:", plage.heureFin);
       }
       
-      console.log("Édition de la plage avec les données formatées:", {
-        dateDebut,
-        dateFin,
-        heureDebut,
-        heureFin,
-        originalPlage: plage
-      });
+      // console.log("Édition de la plage avec les données formatées:", {
+      //   dateDebut,
+      //   dateFin,
+      //   heureDebut,
+      //   heureFin,
+      //   originalPlage: plage
+      // });
       
       // Préparation des données pour le formulaire
       const typeRendezVousId = typeof plage.typeRendezVous === 'object' ? plage.typeRendezVous._id : plage.typeRendezVous;
@@ -424,7 +424,7 @@ const PlagesCreneauxManager: React.FC<PlagesCreneauxManagerProps> = ({ onCreated
       setEditMode(true);
       setIsDialogOpen(true);
     } catch (error) {
-      console.error("Erreur lors de l'édition de la plage:", error);
+    //  console.error("Erreur lors de l'édition de la plage:", error);
       toast({
         title: 'Erreur',
         description: "Impossible d'éditer cette plage de créneaux",

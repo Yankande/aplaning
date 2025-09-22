@@ -61,7 +61,7 @@ const OperatorProfile: React.FC = () => {
           setError("Impossible de récupérer les données du profil");
         }
       } catch (error) {
-        console.error("Erreur lors de la récupération des données du profil", error);
+        //e.error("Erreur lors de la récupération des données du profil", error);
         setError("Erreur lors de la récupération des données du profil");
       } finally {
         setLoading(false);

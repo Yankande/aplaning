@@ -79,7 +79,7 @@ const CreneauxDisponibles: React.FC<CreneauxDisponiblesProps> = ({
       }, 500);
       
     } catch (error) {
-      console.error('Erreur lors du chargement des créneaux:', error);
+      //console.error('Erreur lors du chargement des créneaux:', error);
       setError('Impossible de charger les créneaux disponibles');
       setLoading(false);
     }

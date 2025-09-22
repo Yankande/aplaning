@@ -48,7 +48,7 @@ const LiensPartagePage: React.FC = () => {
         setLiens(liensAvecUrl);
       }
     } catch (error) {
-      console.error('Erreur lors du chargement des liens:', error);
+      //console.error('Erreur lors du chargement des liens:', error);
       toast({
         title: 'Erreur',
         description: 'Impossible de charger les liens partageables',
@@ -130,7 +130,7 @@ const LiensPartagePage: React.FC = () => {
         chargerLiens(); // Recharger la liste
       }
     } catch (error) {
-      console.error('Erreur lors de la désactivation du lien:', error);
+      //console.error('Erreur lors de la désactivation du lien:', error);
       toast({
         title: 'Erreur',
         description: 'Impossible de désactiver ce lien',
@@ -154,7 +154,7 @@ const LiensPartagePage: React.FC = () => {
         setLiens(liens.filter(lien => lien._id !== id));
       }
     } catch (error) {
-      console.error('Erreur lors de la suppression du lien:', error);
+      //console.error('Erreur lors de la suppression du lien:', error);
       toast({
         title: 'Erreur',
         description: 'Impossible de supprimer ce lien',
@@ -180,8 +180,8 @@ const LiensPartagePage: React.FC = () => {
         title: 'Prendre rendez-vous',
         text: `Utilisez ce lien pour prendre rendez-vous: ${nom}`,
         url: url,
-      }).catch(error => {
-        console.error('Erreur lors du partage:', error);
+      }).catch(() => {
+        //console.error('Erreur lors du partage:', error);
         copierLien(url);
       });
     } else {

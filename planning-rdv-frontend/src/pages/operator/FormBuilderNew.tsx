@@ -66,7 +66,7 @@ const FormBuilderNew: React.FC = () => {
         });
       }
     } catch (error) {
-      console.error('Erreur lors de la récupération des formulaires:', error);
+      //console.error('Erreur lors de la récupération des formulaires:', error);
       setError('Impossible de charger les formulaires. Veuillez réessayer plus tard.');
       toast({
         title: "Erreur",
@@ -121,7 +121,7 @@ const FormBuilderNew: React.FC = () => {
         description: "Formulaire exporté avec succès",
       });
     } catch (error) {
-      console.error('Erreur lors de l\'exportation du formulaire:', error);
+     // console.error('Erreur lors de l\'exportation du formulaire:', error);
       toast({
         title: "Erreur",
         description: "Impossible d'exporter le formulaire",
@@ -162,7 +162,7 @@ const FormBuilderNew: React.FC = () => {
           description: "Formulaire importé avec succès",
         });
       } catch (error) {
-        console.error('Erreur lors de l\'importation du formulaire:', error);
+        //console.error('Erreur lors de l\'importation du formulaire:', error);
         toast({
           title: "Erreur",
           description: "Impossible d'importer le formulaire. Format invalide.",
@@ -263,7 +263,7 @@ const FormBuilderNew: React.FC = () => {
         });
       }
     } catch (error) {
-      console.error('Erreur lors de la suppression du formulaire:', error);
+     // console.error('Erreur lors de la suppression du formulaire:', error);
       toast({
         title: "Erreur",
         description: "Une erreur est survenue lors de la suppression du formulaire",
@@ -314,7 +314,7 @@ const FormBuilderNew: React.FC = () => {
         }
       }
     } catch (error) {
-      console.error('Erreur lors de la sauvegarde du formulaire:', error);
+      //console.error('Erreur lors de la sauvegarde du formulaire:', error);
       toast({
         title: "Erreur",
         description: "Une erreur est survenue lors de la sauvegarde du formulaire",
@@ -360,8 +360,7 @@ const FormBuilderNew: React.FC = () => {
         <div className="overflow-x-hidden">
           <StepperForm
             template={previewTemplate}
-            onSubmit={(data) => {
-              console.log('Formulaire soumis:', data);
+            onSubmit={() => {
               toast({
                 title: "Succès",
                 description: "Formulaire soumis avec succès !",

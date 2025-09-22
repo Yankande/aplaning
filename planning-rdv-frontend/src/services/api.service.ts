@@ -78,13 +78,10 @@ class ApiService {
   
   // Nouvelle méthode pour récupérer les rendez-vous côté client
   async getClientRendezVous(): Promise<ApiResponse<any[]>> {
-    console.log("Appel API: récupération des rendez-vous client");
     try {
       const response = await this.get<ApiResponse<any[]>>('/client/rendez-vous');
-      console.log("Réponse API rendez-vous client:", response);
       return response;
     } catch (error) {
-      console.error("Erreur lors de la récupération des rendez-vous client:", error);
       throw error;
     }
   }
@@ -118,7 +115,6 @@ class ApiService {
         // Si votre implémentation de request permet de définir un timeout, ajoutez-le ici
       });
     } catch (error) {
-      console.error(`Erreur lors de l'annulation du RDV ${rdvId}:`, error);
       throw error;
     }
   }

@@ -51,7 +51,7 @@ const CreateCreneauForm: React.FC = () => {
           message.error('Impossible de charger les types de rendez-vous');
         }
       } catch (error) {
-        console.error('Erreur lors du chargement des types de RDV:', error);
+      //  console.error('Erreur lors du chargement des types de RDV:', error);
         message.error('Erreur lors du chargement des types de rendez-vous');
       }
     };
@@ -178,7 +178,7 @@ const CreateCreneauForm: React.FC = () => {
         }
       }
     } catch (error: any) {
-      console.error('Erreur lors de la création des créneaux:', error);
+    //  console.error('Erreur lors de la création des créneaux:', error);
       message.error(error?.message || 'Erreur lors de la création des créneaux');
     } finally {
       setLoading(false);
@@ -201,7 +201,7 @@ const CreateCreneauForm: React.FC = () => {
       
       message.info(`${creneaux.length} créneaux générés`);
     } catch (error) {
-      console.error('Erreur lors de la génération des créneaux:', error);
+    //  console.error('Erreur lors de la génération des créneaux:', error);
       message.error('Erreur lors de la prévisualisation des créneaux');
     }
   };

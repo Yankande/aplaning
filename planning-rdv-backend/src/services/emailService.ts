@@ -35,10 +35,8 @@ const initializeTransporter = () => {
       }
     });
 
-    console.log('Service d\'email initialisé avec succès');
     return transporter;
   } catch (error) {
-    console.error('Erreur lors de l\'initialisation du service d\'email:', error);
     throw error;
   }
 };
@@ -139,9 +137,7 @@ L'équipe APLanning
       html
     });
 
-    console.log('Email de confirmation envoyé:', info.messageId);
   } catch (error) {
-    console.error('Erreur lors de l\'envoi de l\'email de confirmation:', error);
     throw error;
   }
 };
@@ -240,9 +236,7 @@ L'équipe APLanning
       html
     });
 
-    console.log('Email de rappel envoyé:', info.messageId);
   } catch (error) {
-    console.error('Erreur lors de l\'envoi de l\'email de rappel:', error);
     throw error;
   }
 };
@@ -252,10 +246,8 @@ export const testEmailConnection = async (): Promise<boolean> => {
   try {
     const mailer = transporter || initializeTransporter();
     await mailer.verify();
-    console.log('Connexion au serveur SMTP établie avec succès');
     return true;
   } catch (error) {
-    console.error('Erreur lors de la connexion au serveur SMTP:', error);
     return false;
   }
 };
@@ -384,9 +376,7 @@ L'équipe APLanning
       html: htmlContent
     });
 
-    console.log('Email de confirmation avec informations de compte envoyé:', info.messageId);
   } catch (error) {
-    console.error('Erreur lors de l\'envoi de l\'email de confirmation avec informations de compte:', error);
     throw error;
   }
 };

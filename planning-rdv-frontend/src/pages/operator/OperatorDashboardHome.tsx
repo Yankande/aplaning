@@ -152,7 +152,7 @@ const OperatorDashboardHome: React.FC = () => {
       setRdvAujourdhui(formattedRdvToday);
       setRdvProchains(formattedRdvProchains);
     } catch (error) {
-      console.error('Erreur lors du chargement des données:', error);
+      //console.error('Erreur lors du chargement des données:', error);
       
       // En cas d'erreur, initialiser avec des valeurs par défaut
       setStats({

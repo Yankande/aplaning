@@ -193,7 +193,6 @@ const creneauxRes = await apiService.getCreneauxDisponibles();
       for (const creneau of creneauxPassesDisponibles) {
         try {
           await apiService.updateCreneauStatus(creneau.id, 'TERMINE');
-          console.log(`Créneau ${creneau.id} marqué comme TERMINE automatiquement`);
         } catch (err) {
           console.error(`Erreur lors de la mise à jour du statut du créneau ${creneau.id}:`, err);
         }

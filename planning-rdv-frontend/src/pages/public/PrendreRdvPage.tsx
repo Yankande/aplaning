@@ -127,64 +127,47 @@ const PrendreRdvPage: React.FC = () => {
 
   const handleCreneauSelection = async (creneauId: string) => {
     setFormData(prev => ({ ...prev, creneauId }));
-    console.log(`Créneau sélectionné: ${creneauId}`);
     
     // Récupérer le formulaire associé au créneau sélectionné
     try {
       setIsLoading(true);
-      console.log(`[DIAG] ÉTAPE 1: Tentative d'appel API pour-creneau: /formulaires/pour-creneau/${creneauId}`);
       
       // Essayer d'abord de récupérer depuis l'API pour-creneau
       try {
         const res = await apiService.get(`/formulaires/pour-creneau/${creneauId}`) as ApiResponse;
-        console.log("[DIAG] ÉTAPE 1 Résultat:", res?.success ? "SUCCÈS" : "ÉCHEC", 
-          "Status:", res?.status, "Data exists:", !!res?.data);
         
         if (res && res.success && res.data) {
-          console.log("[DIAG] ÉTAPE 1 SUCCÈS - Formulaire trouvé via créneau");
           setFormulaireDynamique(res.data);
           // Passer à l'étape 3 (informations/formulaire)
           setStep(3);
           setIsLoading(false);
           return; // Sortir de la fonction car nous avons déjà trouvé le formulaire
-        } else {
-          console.log("[DIAG] ÉTAPE 1 ÉCHEC - Aucun formulaire via créneau");
-        }
+        } 
       } catch (creneauError) {
         console.error("[DIAG] ÉTAPE 1 ERREUR:", creneauError);
       }
       
       // ÉTAPE 2: Essayer via le type de rendez-vous
-      console.log("[DIAG] ÉTAPE 2: Tentative via type RDV");
       if (selectedType && selectedType.formulaireId) {
-        console.log(`[DIAG] ÉTAPE 2 - Type RDV a formulaireId: ${selectedType.formulaireId}`);
         try {
           const formRes = await apiService.get(`/formulaires/${selectedType.formulaireId}`) as ApiResponse;
-          console.log("[DIAG] ÉTAPE 2 Résultat:", formRes?.success ? "SUCCÈS" : "ÉCHEC");
           
           if (formRes && formRes.success && formRes.data) {
-            console.log("[DIAG] ÉTAPE 2 SUCCÈS - Formulaire trouvé via type RDV");
             setFormulaireDynamique(formRes.data);
             // Passer à l'étape 3 (informations/formulaire)
             setStep(3);
             setIsLoading(false);
             return;
-          } else {
-            console.log("[DIAG] ÉTAPE 2 ÉCHEC - Aucun formulaire via type RDV");
-          }
+          } 
         } catch (formError) {
           console.error("[DIAG] ÉTAPE 2 ERREUR:", formError);
         }
-      } else {
-        console.log("[DIAG] ÉTAPE 2 IGNORÉE - Type RDV n'a pas de formulaireId");
-      }
+      } 
       
       // ÉTAPE 3: Utiliser le formulaire par défaut défini au niveau des états
-      console.log("[DIAG] ÉTAPE 3: Utilisation du formulaire par défaut prédéfini");
       // Pas besoin de setFormulaireDynamique car on a déjà initialisé l'état avec defaultForm
       
       // Passer à l'étape suivante dans tous les cas
-      console.log("[DIAG] Passage à l'étape 3 (formulaire)");
       setStep(3);
     } catch (error) {
       console.error("[DIAG] Erreur générale:", error);
@@ -217,7 +200,7 @@ const PrendreRdvPage: React.FC = () => {
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
-    console.log("[VALIDATION] Début validation du formulaire");
+    // console.log("[VALIDATION] Début validation du formulaire");
 
     if (!formData.nom.trim()) newErrors.nom = 'Le nom est requis';
     if (!formData.prenom.trim()) newErrors.prenom = 'Le prénom est requis';
@@ -234,7 +217,7 @@ const PrendreRdvPage: React.FC = () => {
     
     // Valider les champs du formulaire dynamique si présent
     if (formulaireDynamique && formulaireDynamique.champs) {
-      console.log("[VALIDATION] Validation des champs dynamiques:", formulaireDynamique.champs.length);
+      // console.log("[VALIDATION] Validation des champs dynamiques:", formulaireDynamique.champs.length);
       formulaireDynamique.champs.forEach((champ: any) => {
         if (champ.obligatoire && !champsDynamiques[champ.nom]) {
           newErrors[champ.nom] = `Le champ ${champ.label} est requis`;
@@ -244,34 +227,34 @@ const PrendreRdvPage: React.FC = () => {
     
     // Si pas de champ dynamique, vérifier au moins le champ forcé "raison_rdv"
     if ((!formulaireDynamique || !formulaireDynamique.champs || formulaireDynamique.champs.length === 0)) {
-      console.log("[VALIDATION] Validation du champ forcé raison_rdv:", !!champsDynamiques["raison_rdv"]);
+      // console.log("[VALIDATION] Validation du champ forcé raison_rdv:", !!champsDynamiques["raison_rdv"]);
       if (!champsDynamiques["raison_rdv"]) {
         newErrors["raison_rdv"] = "Le motif du rendez-vous est requis";
       }
     }
 
-    console.log("[VALIDATION] Erreurs trouvées:", Object.keys(newErrors).length, newErrors);
+    // console.log("[VALIDATION] Erreurs trouvées:", Object.keys(newErrors).length, newErrors);
     // IMPORTANT: Il faut mettre à jour les erreurs AVANT de retourner le résultat
     setErrors(newErrors);
     
     // Retourne true si aucune erreur, false sinon
     const isValid = Object.keys(newErrors).length === 0;
-    console.log("[VALIDATION] Formulaire valide:", isValid);
+    // console.log("[VALIDATION] Formulaire valide:", isValid);
     return isValid;
   };
 
   const handleSubmit = async () => {
-    console.log("[SUBMIT] Validation du formulaire...");
+    // console.log("[SUBMIT] Validation du formulaire...");
     const isValid = validateForm();
-    console.log("[SUBMIT] Résultat validation:", isValid ? "VALIDE" : "INVALIDE", "Erreurs:", Object.keys(errors).length);
+    // console.log("[SUBMIT] Résultat validation:", isValid ? "VALIDE" : "INVALIDE", "Erreurs:", Object.keys(errors).length);
     
     if (!isValid) {
-      console.log("[SUBMIT] Formulaire invalide - Arrêt de la soumission");
+      // console.log("[SUBMIT] Formulaire invalide - Arrêt de la soumission");
       return; // Sortir de la fonction si le formulaire n'est pas valide
     }
 
     try {
-      console.log("[SUBMIT] Formulaire valide - Début de la soumission");
+      // console.log("[SUBMIT] Formulaire valide - Début de la soumission");
       setIsLoading(true);
       
       // Créer l'objet complet avec les données standard et les champs dynamiques
@@ -283,13 +266,13 @@ const PrendreRdvPage: React.FC = () => {
         formulaireId: formulaireDynamique?._id
       };
 
-      console.log('[SUBMIT] Création du RDV avec formulaire:', rdvData);
+      // console.log('[SUBMIT] Création du RDV avec formulaire:', rdvData);
       
       // Appel API réel pour créer le rendez-vous
       const response = await apiService.post('/rdv/reserver', rdvData) as ApiResponse;
       
       if (response && response.success) {
-        console.log('[SUBMIT] Rendez-vous créé avec succès:', response.data);
+        // console.log('[SUBMIT] Rendez-vous créé avec succès:', response.data);
         setStep(4); // Étape de confirmation uniquement en cas de succès
       } else {
         console.error('[SUBMIT] Erreur lors de la création du RDV:', response?.message || 'Erreur inconnue');
@@ -330,18 +313,18 @@ const PrendreRdvPage: React.FC = () => {
         {/* En-tête avec progression */}
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-4">Prendre un rendez-vous</h1>
-          <div className="flex items-center justify-center space-x-4">
+          <div className="flex flex-wrap items-center justify-center space-x-4 sm:space-x-2">
             {[1, 2, 3, 4].map((stepNumber) => (
               <React.Fragment key={stepNumber}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                <div className={`w-8 h-8 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-sm font-medium ${
                   step >= stepNumber 
                     ? 'bg-blue-600 text-white' 
                     : 'bg-gray-200 text-gray-600'
                 }`}>
-                  {step > stepNumber ? <CheckCircle className="w-5 h-5" /> : stepNumber}
+                  {step > stepNumber ? <CheckCircle className="w-5 h-5 sm:w-4 sm:h-4" /> : stepNumber}
                 </div>
                 {stepNumber < 4 && (
-                  <div className={`w-12 h-0.5 ${
+                  <div className={`w-12 sm:w-8 h-0.5 ${
                     step > stepNumber ? 'bg-blue-600' : 'bg-gray-200'
                   }`} />
                 )}
@@ -367,7 +350,7 @@ const PrendreRdvPage: React.FC = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid gap-4">
+                <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2">
                   {typesRendezVous.map((type) => (
                     <div
                       key={type._id}
@@ -381,14 +364,14 @@ const PrendreRdvPage: React.FC = () => {
                             style={{ backgroundColor: type.couleur }}
                           />
                           <div>
-                            <h3 className="font-medium">{type.nom}</h3>
-                            <p className="text-sm text-gray-600">{type.description}</p>
+                            <h3 className="font-medium text-sm sm:text-xs">{type.nom}</h3>
+                            <p className="text-sm text-gray-600 sm:text-xs">{type.description}</p>
                           </div>
                         </div>
-                        <div className="flex items-center space-x-2 text-sm text-gray-500">
-                          <Clock className="w-4 h-4" />
+                        <div className="flex items-center space-x-2 text-sm text-gray-500 sm:text-xs">
+                          <Clock className="w-4 h-4 sm:w-3 sm:h-3" />
                           <span>{type.duree} min</span>
-                          <ArrowRight className="w-4 h-4" />
+                          <ArrowRight className="w-4 h-4 sm:w-3 sm:h-3" />
                         </div>
                       </div>
                     </div>
@@ -466,17 +449,6 @@ const PrendreRdvPage: React.FC = () => {
                   <p className="text-xs text-gray-700 mt-2">
                     Étape actuelle: {step}/4 | Type RDV ID: {formData.typeRdvId} | Créneau ID: {formData.creneauId}
                   </p>
-                  {(() => {
-                    console.log("[DEBUG RENDER] État du formulaire dynamique:", 
-                      JSON.stringify({
-                        formulaireDynamique,
-                        hasFormulaire: !!formulaireDynamique,
-                        hasChamps: formulaireDynamique && formulaireDynamique.champs && formulaireDynamique.champs.length > 0,
-                        champsCount: formulaireDynamique?.champs?.length || 0
-                      })
-                    );
-                    return null;
-                  })()}
                 </div>
                 <div className="bg-blue-50 p-4 rounded-lg mb-6">
                   <h3 className="font-medium text-blue-900">Récapitulatif</h3>

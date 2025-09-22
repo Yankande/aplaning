@@ -39,16 +39,13 @@ export default function RapportsOperateur() {
     const fetchReportData = async () => {
       try {
         setLoading(true);
-        console.log("Chargement des données pour les rapports...");
         
         // Récupération des données clients
         const clientsRes = await apiService.getOperatorClients();
-        console.log("Réponse clients:", clientsRes);
         const clientsData = (clientsRes as any)?.data || [];
         
         // Récupération des rendez-vous
         const rdvRes = await apiService.getRendezVous();
-        console.log("Réponse rendez-vous:", rdvRes);
         const rdvData = (rdvRes as any)?.data || [];
 
         // Récupération des créneaux disponibles
@@ -56,7 +53,6 @@ export default function RapportsOperateur() {
           dateFrom: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString(),
           dateTo: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString()
         });
-        console.log("Réponse créneaux:", creneauxRes);
         const creneauxData = (creneauxRes as any)?.data || [];
         
         // Calcul des statistiques clients
@@ -120,7 +116,6 @@ export default function RapportsOperateur() {
           }
         });
         
-        console.log("Données chargées avec succès");
       } catch (error) {
         console.error("Erreur lors du chargement des données pour les rapports:", error);
       } finally {

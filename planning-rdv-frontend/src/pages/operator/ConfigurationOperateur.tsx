@@ -93,9 +93,9 @@ const ConfigurationOperateur: React.FC = () => {
       }
 
       try {
-        console.log("Fetching user profile...");
+        //console.log("Fetching user profile...");
         const response: any = await apiService.getUserProfile();
-        console.log("Profile API response:", response);
+       // console.log("Profile API response:", response);
         
         if (response.success && response.data) {
           setConfig(prevConfig => ({
@@ -108,13 +108,13 @@ const ConfigurationOperateur: React.FC = () => {
             adresse: response.data.adresse || '',
             bio: response.data.bio || '',
           }));
-          console.log("Profile data successfully loaded");
+         // console.log("Profile data successfully loaded");
         } else {
-          console.error("API returned success=false or no data", response);
+        //  console.error("API returned success=false or no data", response);
           setError("Impossible de récupérer les données du profil");
         }
       } catch (error) {
-        console.error("Erreur lors de la récupération des données du profil", error);
+      //  console.error("Erreur lors de la récupération des données du profil", error);
         setError("Erreur lors de la récupération des données du profil");
       } finally {
         setFetchLoading(false);
@@ -162,24 +162,24 @@ const ConfigurationOperateur: React.FC = () => {
         bio: config.bio
       };
       
-      console.log("Saving profile data:", updatedData);
+     // console.log("Saving profile data:", updatedData);
       
       // Appel API pour mettre à jour le profil
       const response: any = await apiService.updateUserProfile(updatedData);
-      console.log("Update profile API response:", response);
+    //  console.log("Update profile API response:", response);
       
       if (response.success) {
         toast({
           title: "Succès",
           description: "Configuration sauvegardée avec succès"
         });
-        console.log("Profile updated successfully");
+      //  console.log("Profile updated successfully");
       } else {
-        console.error("API returned success=false", response);
+      //  console.error("API returned success=false", response);
         throw new Error(response.message || "Erreur lors de la sauvegarde");
       }
     } catch (error: any) {
-      console.error("Error saving profile:", error);
+     // console.error("Error saving profile:", error);
       toast({
         title: "Erreur",
         description: error.message || "Erreur lors de la sauvegarde",
@@ -212,11 +212,11 @@ const ConfigurationOperateur: React.FC = () => {
 
     try {
       setLoading(true);
-      console.log("Tentative de changement de mot de passe:", {
-        currentPassword: "***censored***",
-        newPassword: "***censored***"
-      });
-      
+      // console.log("Tentative de changement de mot de passe:", {
+      //   currentPassword: "***censored***",
+      //   newPassword: "***censored***"
+      // });
+
       // Appel API pour changer le mot de passe
       type ChangePasswordResponse = { success: boolean; message?: string };
       const response = await apiService.changePassword({
@@ -241,7 +241,7 @@ const ConfigurationOperateur: React.FC = () => {
         throw new Error(response?.message || "Erreur lors du changement de mot de passe");
       }
     } catch (error: any) {
-      console.error("Erreur lors du changement de mot de passe:", error);
+      //console.error("Erreur lors du changement de mot de passe:", error);
       toast({
         title: "Erreur",
         description: error.message || "Erreur lors du changement de mot de passe",

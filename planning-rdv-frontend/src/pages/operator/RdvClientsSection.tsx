@@ -30,13 +30,13 @@ const RdvClientsSection: React.FC = () => {
   // Hook pour monitorer les changements dans les rendez-vous
   useEffect(() => {
     if (rdvs.length > 0) {
-      console.log("Statuts des rendez-vous après mise à jour:", 
-        rdvs.map(rdv => ({ 
-          id: rdv._id, 
-          statut: rdv.statut || 'NON_DEFINI',
-          client: rdv.informationsClient?.nom
-        }))
-      );
+      // console.log("Statuts des rendez-vous après mise à jour:", 
+      //   rdvs.map(rdv => ({ 
+      //     id: rdv._id, 
+      //     statut: rdv.statut || 'NON_DEFINI',
+      //     client: rdv.informationsClient?.nom
+      //   }))
+      // );
     }
   }, [rdvs]);
 
@@ -53,7 +53,7 @@ const RdvClientsSection: React.FC = () => {
     try {
       // Appel API backend pour récupérer les RDV de l'opérateur connecté
       const response = await ApiService.getRendezVous();
-      console.log("Réponse API rendez-vous:", response); // Pour déboguer
+    //  console.log("Réponse API rendez-vous:", response); // Pour déboguer
       
       let data: RendezVous[] = Array.isArray((response as any)?.data) ? (response as any).data : [];
       console.log("Données des rendez-vous:", data); // Pour déboguer
@@ -71,7 +71,7 @@ const RdvClientsSection: React.FC = () => {
         
         // Fixer le statut si non défini
         if (!rdv.statut) {
-          console.log(`Correction du statut pour RDV ${rdv._id} - était: ${rdv.statut}`);
+         // console.log(`Correction du statut pour RDV ${rdv._id} - était: ${rdv.statut}`);
           rdv.statut = "PLANIFIE";
         }
       });
@@ -88,7 +88,7 @@ const RdvClientsSection: React.FC = () => {
       }
       setRdvs(data);
     } catch (err: any) {
-      console.error("Erreur lors du chargement des RDV:", err);
+    //  console.error("Erreur lors du chargement des RDV:", err);
       setError('Erreur lors du chargement des RDV');
     }
     setLoading(false);
@@ -104,16 +104,16 @@ const RdvClientsSection: React.FC = () => {
     }
   };
   
-  const handleModifyRdv = (rdv: RendezVous) => {
+  const handleModifyRdv = () => {
     // Rediriger vers la page de modification du rendez-vous
     // ou afficher un modal de modification
     alert("Fonctionnalité de modification à implémenter");
-    console.log("Modifier rendez-vous:", rdv);
+   // console.log("Modifier rendez-vous:", rdv);
   };
   
   const handleViewDetails = (rdv: RendezVous) => {
     // Afficher les détails du rendez-vous
-    console.log("Afficher détails du rendez-vous:", rdv);
+  //  console.log("Afficher détails du rendez-vous:", rdv);
     alert(`
       Détails du rendez-vous:
       Client: ${rdv.informationsClient?.nom} ${rdv.informationsClient?.prenom}
@@ -130,14 +130,14 @@ const RdvClientsSection: React.FC = () => {
     try {
       // S'assurer qu'un statut valide est toujours envoyé
       const validStatus = newStatus || 'PLANIFIE';
-      console.log(`Mise à jour du statut de ${rdvId} à ${validStatus}`);
+     // console.log(`Mise à jour du statut de ${rdvId} à ${validStatus}`);
       
       await ApiService.updateRendezVousStatus(rdvId, validStatus);
       
       // Force refresh
       await fetchRdvs();
     } catch (err) {
-      console.error('Erreur lors du changement de statut:', err);
+    //  console.error('Erreur lors du changement de statut:', err);
       alert('Erreur lors du changement de statut');
     }
   };
@@ -442,7 +442,7 @@ const RdvClientsSection: React.FC = () => {
                   <Button 
                     size="sm" 
                     variant="outline"
-                    onClick={() => handleModifyRdv(rdv)}
+                    onClick={() => handleModifyRdv()}
                     className="bg-orange-50 text-orange-700 hover:bg-orange-100"
                   >
                     Modifier

@@ -179,7 +179,7 @@ export const TypesCreneauxManager: React.FC = () => {
         description: errorMessage,
         variant: "destructive"
       });
-      console.error("Erreur détaillée:", error);
+    //  console.error("Erreur détaillée:", error);
     }
   };
 

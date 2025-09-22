@@ -109,12 +109,10 @@ export default function ClientsManager() {
       
       // Pour l'édition ou la vue, charger les détails complets du client
       setIsLoading(true);
-      console.log("Chargement des détails du client:", client._id);
       const response = await apiService.getOperatorClient(client._id);
       
       if (response && (response as any).data) {
         const clientDetails = (response as any).data;
-        console.log("Détails client chargés:", clientDetails);
         
         // Formater les dates pour l'affichage
         const formattedClient = {

@@ -6,7 +6,7 @@ import React, { useEffect } from 'react';
 const CreneauxManagerSimple: React.FC = () => {
   // Afficher un message d'avertissement après le montage du composant
   useEffect(() => {
-    console.warn("Le composant CreneauxManagerSimple est déprécié. Utilisez PlagesCreneauxPage à la place.");
+    //console.warn("Le composant CreneauxManagerSimple est déprécié. Utilisez PlagesCreneauxPage à la place.");
   }, []);
   return (
     <div style={{ padding: '20px' }}>

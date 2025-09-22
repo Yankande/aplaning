@@ -67,7 +67,7 @@ const PlanningOperateur: React.FC = () => {
         setTypesRdv((response as any).data.filter((type: any) => type.actif));
       }
     } catch (error) {
-      console.error('Erreur chargement types RDV:', error);
+      //console.error('Erreur chargement types RDV:', error);
       toast({
         title: "Erreur",
         description: "Impossible de charger les types de rendez-vous",
@@ -100,7 +100,7 @@ const PlanningOperateur: React.FC = () => {
         setCreneauxDisponibles((response as any).data || []);
       }
     } catch (error) {
-      console.error('Erreur chargement créneaux:', error);
+      //console.error('Erreur chargement créneaux:', error);
       toast({
         title: "Erreur",
         description: "Impossible de charger les créneaux disponibles",
@@ -143,7 +143,7 @@ const PlanningOperateur: React.FC = () => {
         setRendezVous(formattedRdvs);
       }
     } catch (error) {
-      console.error('Erreur chargement RDV:', error);
+      //console.error('Erreur chargement RDV:', error);
       toast({
         title: "Erreur",
         description: "Impossible de charger les rendez-vous",
@@ -169,7 +169,6 @@ const PlanningOperateur: React.FC = () => {
 
   // Gestion des événements
   const handleSelectionCreneau = (slot: { start: Date; end: Date }) => {
-    console.log('Nouveau créneau sélectionné:', slot);
     setDateSelectionnee(slot.start);
     setShowModalRdv(true);
   };
@@ -239,7 +238,7 @@ const PlanningOperateur: React.FC = () => {
         fetchRendezVous();
       }
     } catch (error) {
-      console.error('Erreur confirmation RDV:', error);
+     // console.error('Erreur confirmation RDV:', error);
       toast({
         title: "Erreur",
         description: "Impossible de confirmer le rendez-vous",
@@ -264,7 +263,7 @@ const PlanningOperateur: React.FC = () => {
         fetchRendezVous();
       }
     } catch (error) {
-      console.error('Erreur annulation RDV:', error);
+      //console.error('Erreur annulation RDV:', error);
       toast({
         title: "Erreur",
         description: "Impossible d'annuler le rendez-vous",
